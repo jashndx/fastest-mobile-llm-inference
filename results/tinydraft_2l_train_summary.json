@@ -1,0 +1,27 @@
+{
+  "model_path": "d:\\Strawberries\\fastest_mobile_llm_inference\\models\\tinydraft_2l_d384_v16384.bin",
+  "size_bytes": 15170604,
+  "size_mb": 14.468,
+  "fp32_val": {
+    "n_eval_positions": 14750,
+    "mean_tau": 2.4211,
+    "alpha_s0": 0.7547,
+    "step_exact": [
+      0.7547,
+      0.3504,
+      0.19,
+      0.126
+    ]
+  },
+  "int8_val": {
+    "n_eval_positions": 14750,
+    "mean_tau": 2.4205,
+    "alpha_s0": 0.7543,
+    "step_exact": [
+      0.7543,
+      0.3496,
+      0.1899,
+      0.1266
+    ]
+  }
+}

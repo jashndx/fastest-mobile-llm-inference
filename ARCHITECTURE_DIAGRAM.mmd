@@ -1,0 +1,41 @@
+flowchart TB
+    subgraph Phase1["Phase 1: Vivo Y27 (Helio G85) Silicon Roofline"]
+        P1A["Small-Batch Roofline (p=1..128)<br/>L3 Knee at K+1 <= 8 (11.5 ms/tok)"]
+        P1B["Quant Kernels (Q4_0_emb4, Q2_K, TQ2_0)<br/>Q4_0 LM-Head = -32.4% p=4 Latency (86.4 ms)<br/>Q2_K = 3.16x Dequant Stall"]
+        P1C["llama-cli Speculative Trace<br/>Uncapped draft=48 + double-eval checkpoint bug"]
+    end
+    subgraph Phase2["Phase 2: PC PyTorch & GGUF Profiling"]
+        P2A["GGUF Weight & LM-Head Analysis<br/>Kurtosis ~3.2 (RHT=0 gain); High-rank LM-Head"]
+        P2B["16-Layer Residual & Early Exit<br/>rel_delta=0.61-1.08 (Early-exit falsified)"]
+        P2C["SwiGLU Sparsity & Draft Match<br/>73-92% elem sparsity; top-50% 64-tile alpha=0.71"]
+    end
+    subgraph Phase3["Phase 3: Roofline Proofs & Architecture Design"]
+        M1["Break-Even Theorem: M_draft <= 15 MB for 2x+"]
+        M2["Path I: Markov-2 Ring Rollback + <=15 MB Drafter"]
+        M3["Path II: Dynamic 64-Tile SwiGLU Predictor (-34% Bytes)"]
+    end
+    subgraph Phase4["Phase 4: Path I-A C++ Runner & Silicon Validation"]
+        P4A["markov_spec_bench (ARM64 NDK r28b)<br/>cparams.n_rs_seq=K + O(1) RS rollback"]
+        P4B["6 GB RAM Fix: --lm-none<br/>-41.5% RSS (790 MB), -96.8% pgmajfault"]
+        P4C["Q4_0_emb4 + suffix_only_k4 Validated<br/>12.87 tok/s (1.21x avg, 21.07-24.63 JSON), 0 mismatches"]
+    end
+    subgraph Phase5["Phase 5: Path I-B NEON-Tile TinyDraft-1L (Verified)"]
+        P5A["Win-x64 Teacher Extractor + Distiller<br/>12.95 MiB int8, 16,384 Hot-Vocab v2, tau=1.925"]
+        P5B["TinyDraftHybridDrafter (W=16 + Suffix>=2)<br/>NEON vdotq_s32 + Bellman E_acc>=1.25 Gate"]
+        P5C["p=4 Tile Alignment (--tile-pad -k 3, -t 6 fc)<br/>14.81 tok/s ABBA (1.453x, 822 MB RSS, 0 mismatches)"]
+    end
+    subgraph Phase6["Phase 6: Path II Milestones 1-2 Gate (Falsified Zero-Shot FFN Pruning)"]
+        P6A["lfm2moe Probe (ggml_mul_mat_id)<br/>p=4 Stalls: 147-172 ms vs 118.4 ms Dense (+24-45%)"]
+        P6B["NEON Q4_0_4x4 Kernel Validated (-45% m1, -49.6% m4)<br/>Sub-4-bit Q2_0/Q2_K/Q3_K 2.7-3.2x Slower (6.4-7.7 tok/s)"]
+        P6C["PC Gate (path2_gguf_lab + P_elem + Batch-Union M=4)<br/>Oracle k=64 PPL 4.75->5.71; M=4 Inflates 62.5%->84.3%"]
+    end
+    subgraph Phase7["Phase 7: Interactive Side-by-Side Comparison App"]
+        P7A["app/chat_compare_app.py (Streamlit 1.64)<br/>Multi-Turn ChatML (--raw-prompt) via ADB"]
+        P7B["Sequential Baseline (dense_k0) vs Path I-B<br/>Live tok/s, Speedup, tau, Peak RSS & Bit-Exact Parity"]
+    end
+    Phase1 --> Phase3
+    Phase2 --> Phase3
+    Phase3 --> Phase4
+    Phase4 --> Phase5
+    Phase5 --> Phase6
+    Phase5 --> Phase7

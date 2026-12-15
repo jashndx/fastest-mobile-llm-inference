@@ -1,0 +1,201 @@
+{
+  "model_path": "d:\\Strawberries\\fastest_mobile_llm_inference\\models\\tinydraft_1l_d384_v16384.bin",
+  "size_bytes": 13580840,
+  "size_mb": 12.952,
+  "fp32_val": {
+    "anchors": 14555,
+    "proposed": 26464,
+    "accepted": 13487,
+    "mean_tau": 1.9266,
+    "alpha_s0": 0.444,
+    "step_exact": [
+      0.444,
+      0.5121,
+      0.6461,
+      0.7381
+    ],
+    "oov_s0_frac": 0.0227
+  },
+  "int8_val": {
+    "anchors": 14555,
+    "proposed": 26448,
+    "accepted": 13461,
+    "mean_tau": 1.9248,
+    "alpha_s0": 0.4438,
+    "step_exact": [
+      0.4438,
+      0.5117,
+      0.6442,
+      0.7365
+    ],
+    "oov_s0_frac": 0.0227
+  },
+  "thresh_sweep_fp32": {
+    "0.0": {
+      "anchors": 14555,
+      "proposed": 26464,
+      "accepted": 13487,
+      "mean_tau": 1.9266,
+      "alpha_s0": 0.444,
+      "step_exact": [
+        0.444,
+        0.5121,
+        0.6461,
+        0.7381
+      ],
+      "oov_s0_frac": 0.0227
+    },
+    "0.2": {
+      "anchors": 14555,
+      "proposed": 21905,
+      "accepted": 13012,
+      "mean_tau": 1.894,
+      "alpha_s0": 0.5338,
+      "step_exact": [
+        0.5338,
+        0.5908,
+        0.7131,
+        0.78
+      ],
+      "oov_s0_frac": 0.0227
+    },
+    "0.3": {
+      "anchors": 14555,
+      "proposed": 18484,
+      "accepted": 12285,
+      "mean_tau": 1.844,
+      "alpha_s0": 0.6037,
+      "step_exact": [
+        0.6037,
+        0.6693,
+        0.772,
+        0.8337
+      ],
+      "oov_s0_frac": 0.0227
+    },
+    "0.4": {
+      "anchors": 14555,
+      "proposed": 15457,
+      "accepted": 11301,
+      "mean_tau": 1.7764,
+      "alpha_s0": 0.678,
+      "step_exact": [
+        0.678,
+        0.7305,
+        0.8236,
+        0.8848
+      ],
+      "oov_s0_frac": 0.0227
+    }
+  },
+  "epochs": [
+    {
+      "epoch": 1,
+      "stage": "stage2",
+      "n_unroll": 4,
+      "sec": 153.0,
+      "loss": 7.0835,
+      "train_step_acc": [
+        0.6736,
+        0.5073,
+        0.4496,
+        0.4051
+      ],
+      "val": {
+        "anchors": 3501,
+        "proposed": 5732,
+        "accepted": 2291,
+        "mean_tau": 1.6544,
+        "alpha_s0": 0.4399,
+        "step_exact": [
+          0.4399,
+          0.3422,
+          0.3112,
+          0.3659
+        ],
+        "oov_s0_frac": 0.0051
+      }
+    },
+    {
+      "epoch": 2,
+      "stage": "stage2",
+      "n_unroll": 4,
+      "sec": 162.9,
+      "loss": 5.5317,
+      "train_step_acc": [
+        0.7389,
+        0.6073,
+        0.554,
+        0.508
+      ],
+      "val": {
+        "anchors": 3501,
+        "proposed": 5868,
+        "accepted": 2447,
+        "mean_tau": 1.6989,
+        "alpha_s0": 0.4547,
+        "step_exact": [
+          0.4547,
+          0.3643,
+          0.3362,
+          0.4103
+        ],
+        "oov_s0_frac": 0.0051
+      }
+    },
+    {
+      "epoch": 3,
+      "stage": "stage2",
+      "n_unroll": 4,
+      "sec": 154.5,
+      "loss": 4.4749,
+      "train_step_acc": [
+        0.7919,
+        0.6931,
+        0.6528,
+        0.6078
+      ],
+      "val": {
+        "anchors": 3501,
+        "proposed": 6051,
+        "accepted": 2675,
+        "mean_tau": 1.7641,
+        "alpha_s0": 0.4699,
+        "step_exact": [
+          0.4699,
+          0.3982,
+          0.3817,
+          0.5
+        ],
+        "oov_s0_frac": 0.0051
+      }
+    },
+    {
+      "epoch": 4,
+      "stage": "stage2",
+      "n_unroll": 4,
+      "sec": 152.8,
+      "loss": 3.7786,
+      "train_step_acc": [
+        0.8293,
+        0.7597,
+        0.7283,
+        0.6914
+      ],
+      "val": {
+        "anchors": 3501,
+        "proposed": 6127,
+        "accepted": 2745,
+        "mean_tau": 1.7841,
+        "alpha_s0": 0.4804,
+        "step_exact": [
+          0.4804,
+          0.4031,
+          0.3923,
+          0.4474
+        ],
+        "oov_s0_frac": 0.0051
+      }
+    }
+  ]
+}

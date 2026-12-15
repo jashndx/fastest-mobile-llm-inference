@@ -1,0 +1,301 @@
+{
+  "phase": "Path II Milestone 1 & 2 Quality + Hardware Gate",
+  "verdict": "FALSIFIED_ZERO_SHOT_FFN_SPARSITY_AT_M4",
+  "extract_meta": {
+    "n_seqs": 64,
+    "n_tokens_saved": 7138,
+    "n_gen_tokens": 5565,
+    "d_in": 2048,
+    "d_ffn": 8192,
+    "n_layers": 16,
+    "layer0_saved": 7138,
+    "layer15_saved": 7138
+  },
+  "dense_full_val_195": {
+    "val_seqs": 195,
+    "val_pred_tokens": 15335,
+    "val_ppl": 4.26226
+  },
+  "clustering_and_predictor": {
+    "n_tokens": 7138,
+    "rank": 64,
+    "dense_lead": 1,
+    "mean_ora_k64_id": 0.7043,
+    "mean_ora_k64_blk32": 0.7065,
+    "mean_ora_k64_elem": 0.788,
+    "mean_elem_k64_pred_e": 0.7565,
+    "mean_elem_k80_pred_e": 0.8304,
+    "mean_blk_k64_pred_e": 0.6445
+  },
+  "pc_eval_gate": {
+    "dense_s40": {
+      "val_seqs": 40,
+      "val_pred_tokens": 3619,
+      "val_ppl": 4.75441,
+      "top1_parity": 1,
+      "mean_energy_keep": 1,
+      "mean_oracle_recall": 1,
+      "batch_union_active_frac": 1,
+      "int8_pred": false,
+      "batch_union_m": 1,
+      "prompts_preview": {
+        "json_edit_t1": "{\"id\":\"usr_88412\",\"email\":\"ananya.verma@example.org\",\"role\":\"researcher\",\"plan\": \"pro\",\"active\":true,\"quota_mb\":2048,\"region\":\"ap-south-1\",\"webhook_url\":\"https://api.example.org/hooks/v2/events\"}",
+        "code_refactor_t1": "Certainly! Here\u2019s a refactored version of your code using a helper function `is_ready(item)` to encapsulate the common logic:\n\n```python\ndef is_ready(item):\n    \"\"\"Check if the item meets the readiness criteria.\"\"\"\n    return (\n        item.get(\"status\") == \"ready\" and\n        item.get(\"schema_version\") == \"v2\" and\n        item.get(\"retries\", 0) < 3\n   ",
+        "grounded_qa_t1": "1. The exact SoC identifier is **V2249**, the core split is **6 Cortex-A55 cores at 1.80 GHz** and **2 Cortex-A75 cores at 2.00 GHz**, and the shared L3 cache size is **1 MB**.  \n2. The peak LPDDR4X bandwidth is **14.4 GB/s**, with **10 ShortConv blocks** and **6 GQA blocks",
+        "open_math_t1": "Let's break down the problem step by step.\n\nWe are given:\n\n- **Model weights loaded per token:** 420 MB\n- **DRAM bandwidth:** 11.2 GB/s\n- **Speculative decoding:** 4 draft tokens per verify step\n- **Average acceptance length (tau):** 2.6 tokens per verify step\n- **Latency increase:** 8% over single-token decode\n\nWe are to find:",
+        "json_edit_t2": "```json\n{\n  \"user_id\": \"usr_90517\",\n  \"email\": \"rohan.kulkarni@example.org\",\n  \"role\": \"engineer\",\n  \"plan_pro\": \"active\",\n  \"quota\": \"4096 MB\",\n  \"region\": \"ap-south-1\",\n  \"webhook_url\": \"https://api.example.org/hooks/v2/events\"\n}\n```",
+        "code_refactor_t2": "Certainly! Here are two concise pytest unit tests for your requirements:\n\n```python\nimport pytest\nfrom your_module import is_ready, dispatch\n\ndef test_is_ready_accepts_v2():\n    # Test that is_ready accepts version 2\n    result = dispatch(\"v2\", is_ready)\n    assert result is True\n\ndef test_is_ready_rejects_expired():\n    # Test that is_ready"
+      }
+    },
+    "oracle_elem_k64": {
+      "val_seqs": 40,
+      "val_pred_tokens": 3619,
+      "val_ppl": 5.71356,
+      "top1_parity": 0.786681,
+      "mean_energy_keep": 0.764937,
+      "mean_oracle_recall": 1,
+      "batch_union_active_frac": 0.5,
+      "int8_pred": false,
+      "batch_union_m": 1,
+      "prompts_preview": {
+        "json_edit_t1": "{\"id\": \"usr_88412\", \"email\": \"ananya.verma@example.org\", \"role\": \"researcher\", \"plan\": \"pro\", \"active\": true, \"quota_mb\": 2048, \"region\": \"ap-south-1\", \"webhook_url\": \"https://api.example.org/hooks/v2/events\"}",
+        "code_refactor_t1": "Certainly! The duplicated check is repetitive and can be simplified using a helper function. Here's a cleaner and more maintainable version:\n\n```python\ndef is_ready(item):\n    return (\n        req.get(\"status\") == \"ready\" and\n        req.get(\"schema_version\") == \"v2\" and\n        req.get(\"retries\", 0) < 3\n    )\n\ndef dispatch_with_conditions(payload, schema_version):\n",
+        "grounded_qa_t1": "1. The exact SoC identifier is **V2249**, the core split is **6 Cortex-A55 cores at 1.80 GHz, 2 Cortex-A75 cores at 2.00 GHz**, and the shared L3 cache is **1 MB**.  \n2. The peak LPDDR4X bandwidth is **14.4 GB/s**, with **10 ShortConv blocks** and **6 GQA blocks** in",
+        "open_math_t1": "Let's break the problem into steps and calculate the required values step by step.\n\n---\n\n### **1. Baseline: Tokins per Token per Verify Step**\n\nWe are told that the mobile CPU loads **420 MB of model weights per token**.\n\n- **1 MB = 1,000 tokens** (since 1 MB = 1,000 tokens)\n- So, 420 MB = 420,000 tokens\n\n**Baseline tokens per",
+        "json_edit_t2": "```json\n{\n  \"user_id\": \"usr_90517\",\n  \"email\": \"rohan.kulkarni@example.org\",\n  \"role\": \"engineer\",\n  \"plan_pro\": \"plan pro\",\n  \"active\": true,\n  \"quota\": \"4096 MB\",\n  \"region\": \"ap-south-1\",\n  \"webhook_url\": \"https://api.example.org/hooks/v2/events\"\n}\n```",
+        "code_refactor_t2": "Certainly! Here are two concise pytest unit tests for the `is_ready(item)` helper and the dispatch call from the refactored version:\n\n1. **test_is_ready_accepts_v2**  \n   Verifies that the `is_ready` helper correctly returns `True` when the item is ready and `False` otherwise.\n\n2. **test_is_ready_rejects_expired**  \n   Ensures that the"
+      }
+    },
+    "dense_s16": {
+      "val_seqs": 16,
+      "val_pred_tokens": 1425,
+      "val_ppl": 5.5816,
+      "top1_parity": 1,
+      "mean_energy_keep": 1,
+      "mean_oracle_recall": 1,
+      "batch_union_active_frac": 1,
+      "int8_pred": false,
+      "batch_union_m": 1,
+      "prompts_preview": {
+        "json_edit_t1": "{\"id\":\"usr_88412\",\"email\":\"ananya.verma@example.org\",\"role\":\"researcher\",\"plan\": \"pro\",\"active\":true,\"quota_mb\":2048,\"region\":\"ap-south-1\",\"webhook_url\":\"https://api.example.org/hooks/v2/events\"}",
+        "code_refactor_t1": "Certainly! Here\u2019s a refactored version of your code using a helper function `is_ready(item)` to encapsulate the common logic:\n\n```python\ndef is_ready(item):\n    \"\"\"Check if the item meets the readiness criteria.\"\"\"\n    return (\n        item.get(\"status\") == \"ready\" and\n        item.get(\"schema_version\") == \"v2\" and\n        item.get(\"retries\", 0) < 3\n   ",
+        "grounded_qa_t1": "1. The exact SoC identifier is **V2249**, the core split is **6 Cortex-A55 cores at 1.80 GHz** and **2 Cortex-A75 cores at 2.00 GHz**, and the shared L3 cache size is **1 MB**.  \n2. The peak LPDDR4X bandwidth is **14.4 GB/s**, with **10 ShortConv blocks** and **6 GQA blocks",
+        "open_math_t1": "Let's break down the problem step by step.\n\nWe are given:\n\n- **Model weights loaded per token:** 420 MB\n- **DRAM bandwidth:** 11.2 GB/s\n- **Speculative decoding:** 4 draft tokens per verify step\n- **Average acceptance length (tau):** 2.6 tokens per verify step\n- **Latency increase:** 8% over single-token decode\n\nWe are to find:",
+        "json_edit_t2": "```json\n{\n  \"user_id\": \"usr_90517\",\n  \"email\": \"rohan.kulkarni@example.org\",\n  \"role\": \"engineer\",\n  \"plan_pro\": \"active\",\n  \"quota\": \"4096 MB\",\n  \"region\": \"ap-south-1\",\n  \"webhook_url\": \"https://api.example.org/hooks/v2/events\"\n}\n```",
+        "code_refactor_t2": "Certainly! Here are two concise pytest unit tests for your requirements:\n\n```python\nimport pytest\nfrom your_module import is_ready, dispatch\n\ndef test_is_ready_accepts_v2():\n    # Test that is_ready accepts version 2\n    result = dispatch(\"v2\", is_ready)\n    assert result is True\n\ndef test_is_ready_rejects_expired():\n    # Test that is_ready"
+      }
+    },
+    "pred_elem_k80_m1": {
+      "val_seqs": 16,
+      "val_pred_tokens": 1425,
+      "val_ppl": 7.23548,
+      "top1_parity": 0.751579,
+      "mean_energy_keep": 0.794002,
+      "mean_oracle_recall": 0.787993,
+      "batch_union_active_frac": 0.625,
+      "int8_pred": true,
+      "batch_union_m": 1,
+      "prompts_preview": {
+        "json_edit_t1": "{\"id\":\"usr_88412\",\"email\":\"ananya.verma@example.org\",\"role\":\"researcher\",\"plan\": \"pro\", \"active\":true,\"quota_mb\":2048,\"region\":\"ap-south-1\",\"webhook_url\":\"https://api.example.org/hooks/v2/events\"}",
+        "code_refactor_t1": "Certain! Here\u2019s a clean refactored version of your code, using a helper function `is_ready(item)` to encapsulate the logic and avoid repetition:\n\n```python\ndef is_ready(item):\n    return item.get(\"status\") == \"ready\" and item.get(\"schema_version\") == \"v2\" and item.get(\"retries\", 0) < 3\n\ndef dispatch(payload, schema_version):\n    if req.get(\"status",
+        "grounded_qa_t1": "1. The exact SoC identifier is **V2249**, the core split is **6 Cortex-A55 cores at 1.80 GHz** and **2 Cortex-A75 cores at 2.00 GHz**, and the shared L3 cache size is **1 MB**.  \n2. The peak LPDDR4X bandwidth is **14.4 GB/s**, with **10 ShortConv blocks** and **6 GQA blocks",
+        "open_math_t1": "Let's break the problem into manageable parts and solve it step by step.\n\n---\n\n### **Step 1: Baseline Tokes per Token**\n\n- The CPU loads **420 MB of model weights per token**.\n- We need to convert MB to megabytes (MB) for consistency.\n\n**420 MB = 420,000 bytes**\n\nSo, **1 token = 420,000 bytes**\n\n**Tokes per second (TPS",
+        "json_edit_t2": "```json\n{\n  \"user_id\": \"usr_90517\",\n  \"email\": \"rohan.kulkarni@example.org\",\n  \"role\": \"engineer\",\n  \"plan_pro\": \"plan pro\",\n  \"active\": true,\n  \"quota\": \"4096 MB\",\n  \"region\": \"ap-south-1\",\n  \"webhook_url\": \"https://api.example.org/hooks/v2/events\"\n}\n```",
+        "code_refactor_t2": "Certainly! Here are two concise pytest unit tests for your refactored `is_ready_accepts_v2` and `is_ready_rejects_expired` helper:\n\n```python\ndef test_is_ready_accepts_v2():\n    assert is_ready_accepts_v2(True, 1)  # Should return True\n    assert is_ready_accepts_v2(False, 1)  #"
+      }
+    },
+    "pred_elem_k80_m4": {
+      "val_seqs": 16,
+      "val_pred_tokens": 1425,
+      "val_ppl": 5.97308,
+      "top1_parity": 0.875088,
+      "mean_energy_keep": 0.797999,
+      "mean_oracle_recall": 0.7935,
+      "batch_union_active_frac": 0.842867,
+      "int8_pred": true,
+      "batch_union_m": 4,
+      "prompts_preview": {
+        "json_edit_t1": "{\"id\":\"usr_88412\",\"email\":\"ananya.verma@example.org\",\"role\":\"researcher\",\"plan\": \"pro\", \"active\":true,\"quota_mb\":2048,\"region\":\"ap-south-1\",\"webhook_url\":\"https://api.example.org/hooks/v2/events\"}",
+        "code_refactor_t1": "Certain! Here\u2019s a clean refactored version of your code, using a helper function `is_ready(item)` to encapsulate the logic and avoid repetition:\n\n```python\ndef is_ready(item):\n    return item.get(\"status\") == \"ready\" and item.get(\"schema_version\") == \"v2\" and item.get(\"retries\", 0) < 3\n\ndef dispatch(payload, schema_version):\n    if req.get(\"status",
+        "grounded_qa_t1": "1. The exact SoC identifier is **V2249**, the core split is **6 Cortex-A55 cores at 1.80 GHz** and **2 Cortex-A75 cores at 2.00 GHz**, and the shared L3 cache size is **1 MB**.  \n2. The peak LPDDR4X bandwidth is **14.4 GB/s**, with **10 ShortConv blocks** and **6 GQA blocks",
+        "open_math_t1": "Let's break the problem into manageable parts and solve it step by step.\n\n---\n\n### **Step 1: Baseline Tokes per Token**\n\n- The CPU loads **420 MB of model weights per token**.\n- We need to convert MB to megabytes (MB) for consistency.\n\n**420 MB = 420,000 bytes**\n\nSo, **1 token = 420,000 bytes**\n\n**Tokes per second (TPS",
+        "json_edit_t2": "```json\n{\n  \"user_id\": \"usr_90517\",\n  \"email\": \"rohan.kulkarni@example.org\",\n  \"role\": \"engineer\",\n  \"plan_pro\": \"plan pro\",\n  \"active\": true,\n  \"quota\": \"4096 MB\",\n  \"region\": \"ap-south-1\",\n  \"webhook_url\": \"https://api.example.org/hooks/v2/events\"\n}\n```",
+        "code_refactor_t2": "Certainly! Here are two concise pytest unit tests for your refactored `is_ready_accepts_v2` and `is_ready_rejects_expired` helper:\n\n```python\ndef test_is_ready_accepts_v2():\n    assert is_ready_accepts_v2(True, 1)  # Should return True\n    assert is_ready_accepts_v2(False, 1)  #"
+      }
+    },
+    "pred_elem_k96_m1": {
+      "val_seqs": 16,
+      "val_pred_tokens": 1425,
+      "val_ppl": 6.1099,
+      "top1_parity": 0.821754,
+      "mean_energy_keep": 0.87156,
+      "mean_oracle_recall": 0.843491,
+      "batch_union_active_frac": 0.75,
+      "int8_pred": true,
+      "batch_union_m": 1,
+      "prompts_preview": {
+        "json_edit_t1": "{\"id\":\"usr_88412\",\"email\":\"ananya.verma@example.org\",\"role\":\"researcher\",\"plan\": \"pro\", \"active\": true,\"quota_mb\":2048,\"region\":\"ap-south-1\",\"webhook_url\":\"https://api.example.org/hooks/v2/events\"}",
+        "code_refactor_t1": "Certainly! Here\u2019s a cleaner and more readable version of your code, using a helper function `is_ready(item)` to encapsulate the logic:\n\n```python\ndef is_ready(item):\n    return item.get(\"status\") == \"ready\" and item.get(\"schema_version\") == \"v2\" and item.get(\"retries\", 0) < 3\n\ndef dispatch(item, schema_version):\n    if is_ready(item):\n        dispatch",
+        "grounded_qa_t1": "1. The exact SoC identifier is **V2249**, the core split is **6 Cortex-A55 cores at 1.80 GHz** and **2 Cortex-A75 cores at 2.00 GHz**, and the shared L3 cache size is **1 MB**.  \n2. The peak LPDDR4X bandwidth is **14.4 GB/s**, with **10 ShortConv blocks** and **6 GQA blocks",
+        "open_math_t1": "Let's break down the problem step by step.\n\nWe are given the following:\n\n- **Model weights per token:** 420 MB\n- **DRAM bandwidth:** 11.2 GB/s\n- **Speculative decoding:** 4 draft tokens per verify step\n- **Average acceptance length (tau):** 2.6 tokens per verify step\n- **Latency increase:** 8% over single-token decode\n\nWe are to compute",
+        "json_edit_t2": "```json\n{\n  \"user_id\": \"usr_90517\",\n  \"email\": \"rohan.kulkarni@example.org\",\n  \"role\": \"engineer\",\n  \"plan_pro\": \"plan pro\",\n  \"active\": true,\n  \"quota\": \"4096 MB\",\n  \"region\": \"ap-south-1\",\n  \"webhook_url\": \"https://api.example.org/hooks/v2/events\"\n}\n```",
+        "code_refactor_t2": "Certainly! Here are two concise pytest unit tests for your refactoring:\n\n1. **test_is_ready_accepts_v2**  \n   Verifies that the `is_ready` helper correctly accepts a version 2 item.\n\n```python\nimport pytest\n\ndef test_is_ready_accepts_v2():\n    assert is_ready(item=\"v2\") == True\n    assert is_ready(item=\"v1\") =="
+      }
+    },
+    "pred_elem_k96_m4": {
+      "val_seqs": 16,
+      "val_pred_tokens": 1425,
+      "val_ppl": 5.68423,
+      "top1_parity": 0.917895,
+      "mean_energy_keep": 0.873689,
+      "mean_oracle_recall": 0.846155,
+      "batch_union_active_frac": 0.931434,
+      "int8_pred": true,
+      "batch_union_m": 4,
+      "prompts_preview": {
+        "json_edit_t1": "{\"id\":\"usr_88412\",\"email\":\"ananya.verma@example.org\",\"role\":\"researcher\",\"plan\": \"pro\", \"active\": true,\"quota_mb\":2048,\"region\":\"ap-south-1\",\"webhook_url\":\"https://api.example.org/hooks/v2/events\"}",
+        "code_refactor_t1": "Certainly! Here\u2019s a cleaner and more readable version of your code, using a helper function `is_ready(item)` to encapsulate the logic:\n\n```python\ndef is_ready(item):\n    return item.get(\"status\") == \"ready\" and item.get(\"schema_version\") == \"v2\" and item.get(\"retries\", 0) < 3\n\ndef dispatch(item, schema_version):\n    if is_ready(item):\n        dispatch",
+        "grounded_qa_t1": "1. The exact SoC identifier is **V2249**, the core split is **6 Cortex-A55 cores at 1.80 GHz** and **2 Cortex-A75 cores at 2.00 GHz**, and the shared L3 cache size is **1 MB**.  \n2. The peak LPDDR4X bandwidth is **14.4 GB/s**, with **10 ShortConv blocks** and **6 GQA blocks",
+        "open_math_t1": "Let's break down the problem step by step.\n\nWe are given the following:\n\n- **Model weights per token:** 420 MB\n- **DRAM bandwidth:** 11.2 GB/s\n- **Speculative decoding:** 4 draft tokens per verify step\n- **Average acceptance length (tau):** 2.6 tokens per verify step\n- **Latency increase:** 8% over single-token decode\n\nWe are to compute",
+        "json_edit_t2": "```json\n{\n  \"user_id\": \"usr_90517\",\n  \"email\": \"rohan.kulkarni@example.org\",\n  \"role\": \"engineer\",\n  \"plan_pro\": \"plan pro\",\n  \"active\": true,\n  \"quota\": \"4096 MB\",\n  \"region\": \"ap-south-1\",\n  \"webhook_url\": \"https://api.example.org/hooks/v2/events\"\n}\n```",
+        "code_refactor_t2": "Certainly! Here are two concise pytest unit tests for your refactoring:\n\n1. **test_is_ready_accepts_v2**  \n   Verifies that the `is_ready` helper correctly accepts a version 2 item.\n\n```python\nimport pytest\n\ndef test_is_ready_accepts_v2():\n    assert is_ready(item=\"v2\") == True\n    assert is_ready(item=\"v1\") =="
+      }
+    },
+    "graduated": {
+      "val_seqs": 16,
+      "val_pred_tokens": 1425,
+      "val_ppl": 6.04863,
+      "top1_parity": 0.901754,
+      "mean_energy_keep": 0.83412,
+      "mean_oracle_recall": 0.814296,
+      "batch_union_active_frac": 0.839651,
+      "int8_pred": true,
+      "batch_union_m": 4,
+      "prompts_preview": {
+        "json_edit_t1": "{\"id\":\"usr_88412\",\"email\":\"ananya.verma@example.org\",\"role\":\"researcher\",\"plan\": \"pro\", \"active\": true,\"quota_mb\":2048,\"region\":\"ap-south-1\",\"webhook_url\":\"https://api.example.org/hooks/v2/events\"}",
+        "code_refactor_t1": "Certainly! Here's your refactored code with a helper function `is_ready(item)` that checks the required conditions, and both branches are written cleanly:\n\n```python\ndef is_ready(item):\n    return item.get(\"status\") == \"ready\" and item.get(\"schema_version\") == \"v2\" and item.get(\"retries\", 0) < 3\n\nif is_ready(req):\n    dispatch(req[\"payload\"], req",
+        "grounded_qa_t1": "1. The exact SoC identifier is **V2249**, the core split is **6 Cortex-A55 cores at 1.80 GHz, 2 Cortex-A75 cores at 2.00 GHz**, and the shared L3 cache size is **1 MB**.  \n2. The peak LPDDR4X bandwidth is **14.4 GB/s**, with **10 ShortConv blocks** and **6 GQA blocks**",
+        "open_math_t1": "Let's break down the problem step by step.\n\nWe are given:\n\n- **Model weights per token:** 420 MB\n- **DRAM bandwidth:** 11.2 GB/s\n- **Speculative decoding:** 4 draft tokens per verify step\n- **Average acceptance length:** tau = 2.6 tokens per verify step\n- **Batch verification latency increase:** 8% over single-token decode\n\nWe are to calculate:\n\n",
+        "json_edit_t2": "```json\n{\n  \"user_id\": \"usr_90517\",\n  \"email\": \"rohan.kulkarni@example.org\",\n  \"role\": \"engineer\",\n  \"plan_pro\": \"plan pro\",\n  \"active\": \"true\",\n  \"quota\": \"4096 MB\",\n  \"region\": \"ap-south-1\",\n  \"webhook_url\": \"https://api.example.org/hooks/v2/events\"\n}\n```",
+        "code_refactor_t2": "Certainly! Here are two concise pytest unit tests for your helper and dispatch call:\n\n```python\ndef test_is_ready_accepts_v2():\n    # Mock the is_ready(item) helper and dispatch call\n    with mock.patch('your_module.is_ready', return_variable=True, return_value=True):\n        assert is_ready('v2') == True\n\ndef test_is_ready_rejects_expired():\n    #"
+      }
+    },
+    "deep80": {
+      "val_seqs": 16,
+      "val_pred_tokens": 1425,
+      "val_ppl": 5.80268,
+      "top1_parity": 0.901754,
+      "mean_energy_keep": 0.820676,
+      "mean_oracle_recall": 0.793329,
+      "batch_union_active_frac": 0.841625,
+      "int8_pred": true,
+      "batch_union_m": 4,
+      "prompts_preview": {
+        "json_edit_t1": "{\"id\":\"usr_88412\",\"email\":\"ananya.verma@example.org\",\"role\":\"researcher\",\"plan\": \"pro\", \"active\": true,\"quota_mb\":2048,\"region\":\"ap-south-1\",\"webhook_url\":\"https://api.example.org/hooks/v2/events\"}",
+        "code_refactor_t1": "Certainly! You can refactor the code by creating a helper function `is_ready(item)` that encapsulates the logic. Here's the refactored code:\n\n```python\ndef is_ready(item):\n    return (req.get(\"status\") == \"ready\" and\n            req.get(\"schema_version\") == \"v2\" and\n            item.get(\"retries\", 0) < 3)\n\ndef dispatch(req, payload, schema_version):\n",
+        "grounded_qa_t1": "1. The exact SoC identifier is **V2249**, the core split is **6 Cortex-A55 cores at 1.80 GHz, 2 Cortex-A75 cores at 2.00 GHz**, and the shared L3 cache size is **1 MB**.\n\n2. The peak LPDDR4X bandwidth is **14.4 GB/s**, with **10 ShortConv blocks** and **6 GQA blocks**",
+        "open_math_t1": "Let's break the problem into manageable parts and calculate step by step.\n\n### **Given:**\n- **Model weights per token:** 420 MB\n- **DRAM bandwidth:** 11.2 GB/s\n- **Speculative decoding:** 4 draft tokens per verify step\n- **Average acceptance length:** \u03c4 = 2.6 tokens per verify step\n- **Batch verification latency increase:** 8% over single-token decode\n\n---",
+        "json_edit_t2": "```json\n{\n  \"user_id\": \"usr_90517\",\n  \"email\": \"rohan.kulkarni@example.org\",\n  \"role\": \"engineer\",\n  \"plan_pro\": \"plan pro\",\n  \"active\": true,\n  \"quota\": \"4096 MB\",\n  \"region\": \"ap-south-1\",\n  \"webhook_url\": \"https://api.example.org/hooks/v2/events\"\n}\n```",
+        "code_refactor_t2": "Certainly! Here are two concise pytest unit tests for your refactored `is_ready(item)` helper and dispatch call:\n\n```python\nimport pytest\n\ndef test_is_ready_accepts_v2():\n    # Mock the is_ready helper to return v2\n    item = Mock()\n    v2 = v2\n    with pytest.framework.mocked(\n        lambda: item.is_ready(v2)\n    )"
+      }
+    }
+  },
+  "device_probes_vivo_y27": {
+    "lfm2moe_p1_p4_ms": {
+      "dense_q4_0_emb4": {
+        "p1_ms": 97.99,
+        "p4_ms": 118.4,
+        "rss_kb": 782860
+      },
+      "moe_E8_k4": {
+        "p1_ms": 78.61,
+        "p4_ms": 168.55
+      },
+      "moe_E16_k8": {
+        "p1_ms": 130.59,
+        "p4_ms": 147.22
+      },
+      "moe_E32_k16": {
+        "p1_ms": 98.29,
+        "p4_ms": 171.96
+      }
+    },
+    "custom_neon_q4_0_4x4_ffn_16l_ms": {
+      "128_128_dense": {
+        "m1_ms": 83.81,
+        "m4_ms": 116.89
+      },
+      "80_128_625pct": {
+        "m1_ms": 55.48,
+        "m4_ms": 73.23
+      },
+      "64_128_50pct": {
+        "m1_ms": 46.14,
+        "m4_ms": 58.97
+      }
+    },
+    "custom_neon_q4_q2_4x4_ffn_16l_ms": {
+      "hot_128_432mib": {
+        "m1_ms": 97.89
+      },
+      "hot_32_288mib": {
+        "m1_ms": 48.71
+      },
+      "hot_0_240mib": {
+        "m1_ms": 35.76,
+        "m4_unhoisted_ms": 95.84
+      }
+    },
+    "b12728_sub4bit_k3_tok_s": {
+      "qad_q4_0_emb4": {
+        "prefill_ts": 34.69,
+        "decode_ts": 20.51,
+        "k0_decode_ts": 9.6,
+        "tau": 3.2
+      },
+      "ffn_q2_0": {
+        "prefill_ts": 13.84,
+        "decode_ts": 6.42,
+        "k0_decode_ts": 5.84,
+        "tau": 1.016
+      },
+      "ffn_q2_k": {
+        "prefill_ts": 17.51,
+        "decode_ts": 6.51,
+        "k0_decode_ts": 8.24,
+        "tau": 1.422
+      },
+      "ffn_q3_k": {
+        "prefill_ts": 14.78,
+        "decode_ts": 7.65,
+        "k0_decode_ts": 8.19,
+        "tau": 3.2
+      }
+    },
+    "b12728_batch_step_warm_all_lg1_ms": {
+      "p1": 121.03,
+      "p2": 181.85,
+      "p3": 279.94,
+      "p4": 133.39,
+      "p5": 218.18,
+      "p6": 793.44,
+      "p8": 285.78
+    }
+  },
+  "l04_error_ablations": {
+    "fp16_to_q4_raw": 0.136,
+    "fwht_q3_rtn": 0.223,
+    "fwht_q2_rtn": 0.559,
+    "fwht_mix25q4_75q2_rtn": 0.406,
+    "fwht_mix50q4_50q2_rtn": 0.322,
+    "static_5120_q4_ste160": {
+      "before": 0.386,
+      "after": 0.288
+    },
+    "gptq_fwht_pure_q4": 0.096,
+    "gptq_fwht_pure_q3": 0.1694,
+    "gptq_fwht_mix50q4_50q2_g64": 0.3321,
+    "gptq_fwht_mix25q4_75q2_g64": 0.4397,
+    "gptq_fwht_pure_q2_g64": 0.5555
+  }
+}

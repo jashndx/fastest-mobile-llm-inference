@@ -1,0 +1,18 @@
+# Large model weights & prebuilt binaries
+models/*.gguf
+models/*2l*
+models/*.pt
+models/*.pth
+models/*.npy
+models/*.npz
+bin/
+
+# Logs, caches, and local state
+logs/
+.tldr
+__pycache__/
+*.py[cod]
+*.log
+.env
+.DS_Store
+Thumbs.db
