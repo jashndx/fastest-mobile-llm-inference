@@ -112,3 +112,7 @@
 ## 2026-12-15 17:34 (+05:30) — `testing/run_all_test_scripts.sh` (Repo Prep `[0.6.1]`)
 - **Command:** `& "C:\Program Files\Git\bin\bash.exe" "d:/Strawberries/fastest_mobile_llm_inference/testing/run_all_test_scripts.sh"`
 - **Outcome:** `PASS` (exit code `0`, `Ran 7 tests in 1.079s — OK`) after creating `.gitignore`, `README.md`, and `CHANGELOG.md` `[0.6.1]`.
+
+## 2026-12-15 17:41 (+05:30) — `testing/run_all_test_scripts.sh` (Terminology Cleanup `[0.6.2]`)
+- **Command:** `& "C:\Program Files\Git\bin\bash.exe" "d:/Strawberries/fastest_mobile_llm_inference/testing/run_all_test_scripts.sh"`
+- **Outcome:** `PASS` (exit code `0`, `Ran 7 tests in 1.008s — OK`) after updating `README.md`, `app/chat_compare_app.py`, and `CHANGELOG.md` `[0.6.2]`.

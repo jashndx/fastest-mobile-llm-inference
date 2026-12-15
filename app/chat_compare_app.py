@@ -150,8 +150,8 @@ def run_on_device(
 
 
 def main() -> None:
-    st.set_page_config(page_title="LFM2.5 Vivo Y27: Baseline vs Path I-B", layout="wide")
-    st.title("LFM2.5-1.2B on Vivo Y27: Baseline vs Our Framework (Path I-B)")
+    st.set_page_config(page_title="LFM2.5 Vivo Y27: Baseline vs Accelerated", layout="wide")
+    st.title("LFM2.5-1.2B on Vivo Y27: Baseline vs Hybrid Speculative Decoding")
     st.caption("100% lossless side-by-side comparison on MediaTek Helio G85 (6 GB RAM) via ADB")
 
     if "turns" not in st.session_state:
@@ -168,7 +168,7 @@ def main() -> None:
 
         run_mode = st.radio(
             "Execution Mode",
-            options=["Compare Both (Baseline vs Path I-B)", "Our Framework Only (Path I-B)"],
+            options=["Compare Both (Baseline vs Accelerated)", "Accelerated Only (TinyDraft-1L + NEON p=4)"],
             index=0,
         )
         n_predict = st.slider("Max New Tokens", min_value=32, max_value=192, value=96, step=16)
@@ -192,12 +192,12 @@ def main() -> None:
         if fw and bl:
             spd = fw["decode_ts"] / bl["decode_ts"] if bl["decode_ts"] > 0 else 0.0
             exact = fw["token_ids"] == bl["token_ids"]
-            c1.metric("Our Framework (Path I-B)", f"{fw['decode_ts']:.2f} tok/s", f"{spd:.2f}x vs Baseline")
+            c1.metric("Accelerated (TinyDraft-1L + p=4)", f"{fw['decode_ts']:.2f} tok/s", f"{spd:.2f}x vs Baseline")
             c2.metric("Baseline LFM2.5 (dense)", f"{bl['decode_ts']:.2f} tok/s")
             c3.metric("Mean Acceptance (tau)", f"{fw['mean_tau']:.2f}", f"{fw['draft_accepted']}/{fw['draft_proposed']} drafts")
             c4.metric("Output Parity & RSS", "100% Bit-Exact" if exact else "Mismatch!", f"{fw['peak_rss_kb'] // 1024} MiB RSS")
         elif fw:
-            c1.metric("Our Framework (Path I-B)", f"{fw['decode_ts']:.2f} tok/s")
+            c1.metric("Accelerated (TinyDraft-1L + p=4)", f"{fw['decode_ts']:.2f} tok/s")
             c2.metric("Mean Acceptance (tau)", f"{fw['mean_tau']:.2f}", f"{fw['draft_accepted']}/{fw['draft_proposed']} drafts")
             c3.metric("Decode Time", f"{fw['decode_ms']:.0f} ms", f"{fw['gen_tokens']} tokens")
             c4.metric("Peak RSS", f"{fw['peak_rss_kb'] // 1024} MiB")
@@ -218,7 +218,7 @@ def main() -> None:
                     st.info("Skipped (Our Framework Only mode)")
 
     with col_fw:
-        st.subheader("Our Framework (`Path I-B`: `TinyDraft-1L` + `p=4`)")
+        st.subheader("Accelerated (`TinyDraft-1L` + `Suffix>=2` + `p=4`)")
         for t in st.session_state.turns:
             with st.chat_message("user"):
                 st.write(t["user"])
@@ -250,7 +250,7 @@ def main() -> None:
         if run_mode.startswith("Compare"):
             with st.spinner("Running Baseline LFM2.5 (`dense_k0`) on Vivo Y27..."):
                 bl_res = run_on_device(adb_bin, "baseline", formatted, n_predict=n_predict)
-        with st.spinner("Running Our Framework (`Path I-B`) on Vivo Y27..."):
+        with st.spinner("Running Accelerated (`TinyDraft-1L` + `p=4`) on Vivo Y27..."):
             fw_res = run_on_device(adb_bin, "framework", formatted, n_predict=n_predict)
 
         st.session_state.turns.append({"user": prompt_to_run, "baseline": bl_res, "framework": fw_res})

@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.2] - 2026-12-15 17:41 (+05:30)
+### Changed
+- Replaced internal project labels (`Path I-A`, `Path I-B`, `Path II`) with standard technical descriptions in `d:\Strawberries\fastest_mobile_llm_inference\README.md` and `d:\Strawberries\fastest_mobile_llm_inference\app\chat_compare_app.py` (`Hybrid Speculative Decoding`, `TinyDraft-1L + Suffix>=2 + NEON p=4`, `Training-Free Suffix Speculation`, `Zero-Shot FFN Tile Pruning`) for external readability.
+
+### Rollback / Escape Plan
+- **Rollback:** `git revert HEAD` on `main`.
+
 ## [0.6.1] - 2026-12-15 17:34 (+05:30)
 ### Added
 - Created `d:\Strawberries\fastest_mobile_llm_inference\.gitignore` (excluding `models/*.gguf`, `models/*2l*`, `bin/`, `logs/`, `.tldr/`, and caches while keeping source, headers, scripts, results, tests, and the `12.95 MiB` `TinyDraft-1L` checkpoint).
